@@ -1,112 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ali AlQatari | Portfolio</title>
+  
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Duke Blues (60% core foundation)
+            duke: {
+              navy: '#001A5E',       // Duke Navy Deep
+              royal: '#00539B',      // Duke Royal Primary
+              dark: '#001138',       // Ultra-dark background tone
+              surface: '#072366',    // Card / Component background
+              border: '#173b8a',     // Subtle border line
+            },
+            // Accent Orange (10% intentional focal points)
+            accent: {
+              orange: '#FF5F1F',     // Safety/Engineering Orange
+              hover: '#FF7A42',
+              glow: 'rgba(255, 95, 31, 0.15)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-teal-500 selection:text-slate-900">
+<body class="bg-duke-dark text-white font-sans antialiased selection:bg-accent-orange selection:text-white">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-bold text-lg tracking-tight hover:text-teal-400 transition">Ali AlQatari</a>
-      <nav class="space-x-6 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-teal-400 transition">About</a>
-        <a href="#projects" class="hover:text-teal-400 transition">Projects</a>
-        <a href="#experience" class="hover:text-teal-400 transition">Experience</a>
-        <a href="#contact" class="hover:text-teal-400 transition">Contact</a>
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-duke-navy/85 border-b border-duke-border">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-bold text-xl tracking-tight text-white hover:text-accent-orange transition">
+        Ali <span class="text-accent-orange">AlQatari</span>
+      </a>
+      <nav class="space-x-8 text-sm font-medium text-slate-200">
+        <a href="#about" class="hover:text-accent-orange transition">About</a>
+        <a href="#projects" class="hover:text-accent-orange transition">Projects</a>
+        <a href="#experience" class="hover:text-accent-orange transition">Experience</a>
+        <a href="#contact" class="hover:text-accent-orange transition">Contact</a>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="max-w-5xl mx-auto px-6 pt-24 pb-16 flex flex-col-reverse md:flex-row items-center gap-12">
-    <div class="flex-1 space-y-6">
-      <div class="inline-block px-3 py-1 bg-teal-950/60 border border-teal-500/30 rounded-full text-teal-300 text-xs font-semibold tracking-wide">
-        Electrical & Computer Engineering
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-        Designing integrated systems, circuits & hardware.
-      </h1>
-      <p class="text-slate-400 text-base leading-relaxed">
-        Specializing in circuit technology, bioengineering sensors, and embedded systems. Focused on high-precision silicon design and applied research.
-      </p>
-      <div class="flex gap-4 pt-2">
-        <a href="#projects" class="px-5 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition">
-          View Projects
-        </a>
-        <a href="assets/resume.pdf" target="_blank" class="px-5 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 font-semibold text-sm transition">
-          Resume
-        </a>
-      </div>
-    </div>
-    <div class="w-44 h-44 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border-2 border-slate-800 shadow-xl flex-shrink-0">
-      <img src="assets/images/headshot.jpg" alt="Ali AlQatari" class="w-full h-full object-cover" />
-    </div>
-  </section>
+  <main>
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-16 min-h-[75vh] flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+      
+      <!-- Left Column: Big Name, Badges & Intro -->
+      <div class="flex-1 text-center md:text-left space-y-6">
+        
+        <!-- Big Name Header -->
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
+          Ali <span class="text-white drop-shadow-sm">AlQatari</span>
+        </h1>
 
-  <!-- Projects Grid -->
-  <section id="projects" class="max-w-5xl mx-auto px-6 py-16 border-t border-slate-800/80">
-    <div class="flex justify-between items-end mb-10">
-      <div>
-        <h2 class="text-xs font-bold uppercase tracking-widest text-teal-400">Portfolio</h2>
-        <p class="text-2xl font-bold text-white mt-1">Featured Projects</p>
-      </div>
-    </div>
+        <!-- Role Badges (10% Accent Orange Highlight) -->
+        <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-1">
+          <span class="px-3.5 py-1 bg-duke-surface border border-accent-orange/40 text-accent-orange rounded-full text-xs font-semibold tracking-wider uppercase">
+            Engineer
+          </span>
+          <span class="px-3.5 py-1 bg-duke-surface border border-white/20 text-white rounded-full text-xs font-semibold tracking-wider uppercase">
+            ASIC Designer
+          </span>
+          <span class="px-3.5 py-1 bg-duke-surface border border-white/20 text-white rounded-full text-xs font-semibold tracking-wider uppercase">
+            Researcher
+          </span>
+          <span class="px-3.5 py-1 bg-duke-surface border border-white/20 text-white rounded-full text-xs font-semibold tracking-wider uppercase">
+            Instructor
+          </span>
+        </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Project Card 1 -->
-      <article class="group bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-teal-500/40 transition duration-300 flex flex-col justify-between">
+        <!-- Role Description (Clean 30% White / Slate-100 Contrast) -->
+        <p class="text-slate-200 text-lg md:text-xl max-w-xl leading-relaxed pt-2">
+          Specializing in analog/mixed-signal IC design, micro-scale sensor systems, and robust embedded hardware solutions.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex justify-center md:justify-start gap-4 pt-3">
+          <a href="#projects" class="px-6 py-3 rounded-lg bg-accent-orange hover:bg-accent-hover text-white font-semibold text-sm transition shadow-lg shadow-orange-950/40">
+            View Projects
+          </a>
+          <a href="#about" class="px-6 py-3 rounded-lg bg-white/10 border border-white/30 hover:bg-white hover:text-duke-dark text-white font-semibold text-sm transition duration-200">
+            About Me
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Profile Picture with Accent Border Frame -->
+      <div class="flex-shrink-0">
+        <div class="w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-2xl overflow-hidden border-2 border-accent-orange/60 bg-duke-surface shadow-2xl shadow-duke-navy">
+          <img 
+            src="https://static.wixstatic.com/media/eec310_54c88106061a4dc7b4db730844ea338b~mv2.jpg/v1/fill/w_385,h_380,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/SSA%20Headshot_JPG.jpg" 
+            alt="Ali AlQatari" 
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-6 py-16 border-t border-duke-border">
+      <div class="flex justify-between items-end mb-10">
         <div>
-          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
-            <span class="font-mono text-teal-400">Integrated Circuits</span>
-            <span>2024</span>
-          </div>
-          <h3 class="text-lg font-semibold text-white group-hover:text-teal-300 transition">Folded Cascode Operational Transconductance Amplifier</h3>
-          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-            Custom CMOS OTA design optimized for high DC gain and phase margin with transistor sizing and DRC/LVS layout verification.
-          </p>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-accent-orange">Portfolio</h2>
+          <p class="text-3xl font-bold text-white mt-1">Featured Work</p>
         </div>
-        <div class="mt-6 flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-          <span class="bg-slate-800/80 px-2.5 py-1 rounded">Cadence Virtuoso</span>
-          <span class="bg-slate-800/80 px-2.5 py-1 rounded">Spectre</span>
-          <span class="bg-slate-800/80 px-2.5 py-1 rounded">Analog Layout</span>
-        </div>
-      </article>
+      </div>
 
-      <!-- Project Card 2 -->
-      <article class="group bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-teal-500/40 transition duration-300 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
-            <span class="font-mono text-teal-400">Bioengineering & Sensors</span>
-            <span>2024</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project Card 1 -->
+        <article class="group bg-duke-surface/60 border border-duke-border rounded-xl p-6 hover:border-accent-orange transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-300 mb-3">
+              <span class="font-mono text-accent-orange font-semibold">Custom IC Design</span>
+              <span>Duke University</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-accent-orange transition">
+              Folded Cascode Operational Transconductance Amplifier
+            </h3>
+            <p class="text-slate-200 text-sm mt-3 leading-relaxed">
+              Designed, sized, and simulated a high-gain CMOS OTA with complete DRC and LVS layout verification in advanced process nodes.
+            </p>
           </div>
-          <h3 class="text-lg font-semibold text-white group-hover:text-teal-300 transition">Microfluidic Droplet Actuation Platform</h3>
-          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-            Electrowetting-on-dielectric (EWOD) platform enabling droplet routing, sample mixing, and optical bio-sensing integration.
-          </p>
-        </div>
-        <div class="mt-6 flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-          <span class="bg-slate-800/80 px-2.5 py-1 rounded">Microfluidics</span>
-          <span class="bg-slate-800/80 px-2.5 py-1 rounded">Optics</span>
-          <span class="bg-slate-800/80 px-2.5 py-1 rounded">Hardware</span>
-        </div>
-      </article>
-    </div>
-  </section>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs font-mono text-slate-200">
+            <span class="bg-duke-navy px-3 py-1 rounded border border-duke-border">Cadence Virtuoso</span>
+            <span class="bg-duke-navy px-3 py-1 rounded border border-duke-border">Spectre</span>
+            <span class="bg-duke-navy px-3 py-1 rounded border border-duke-border">Analog Layout</span>
+          </div>
+        </article>
 
-  <!-- Contact & Footer -->
-  <footer id="contact" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
+        <!-- Project Card 2 -->
+        <article class="group bg-duke-surface/60 border border-duke-border rounded-xl p-6 hover:border-accent-orange transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-300 mb-3">
+              <span class="font-mono text-accent-orange font-semibold">Micro-Systems & Bio</span>
+              <span>Applied Research</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-accent-orange transition">
+              Microfluidic Droplet Actuation & Sensor Integration
+            </h3>
+            <p class="text-slate-200 text-sm mt-3 leading-relaxed">
+              Electrowetting droplet routing array coupled with optical micro-resonators for automated high-sensitivity bio-analytical measurements.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs font-mono text-slate-200">
+            <span class="bg-duke-navy px-3 py-1 rounded border border-duke-border">Microfluidics</span>
+            <span class="bg-duke-navy px-3 py-1 rounded border border-duke-border">Sensors</span>
+            <span class="bg-duke-navy px-3 py-1 rounded border border-duke-border">Optics</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="max-w-6xl mx-auto px-6 py-12 border-t border-duke-border flex flex-col sm:flex-row justify-between items-center gap-6">
     <div>
-      <p class="text-sm text-slate-400">© 2026 Ali AlQatari. Built with static HTML & Tailwind.</p>
+      <p class="text-sm text-slate-300">© 2026 Ali AlQatari. All rights reserved.</p>
     </div>
-    <div class="flex gap-6 text-slate-400 text-lg">
-      <a href="https://github.com/Alialqatari" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
-      <a href="http://www.linkedin.com/in/alialqatari2002" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="mailto:Alialqataribusiness@gmail.com" class="hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+    <div class="flex gap-6 text-slate-300 text-xl">
+      <a href="https://github.com/Alialqatari" target="_blank" rel="noreferrer" class="hover:text-accent-orange transition" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/alialqatari2002" target="_blank" rel="noreferrer" class="hover:text-accent-orange transition" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+      <a href="mailto:Alialqataribusiness@gmail.com" class="hover:text-accent-orange transition" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
     </div>
   </footer>
 
